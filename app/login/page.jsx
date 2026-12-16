@@ -108,10 +108,7 @@ export default function LoginPage() {
         </form>
 
         {message && <p className="form-message" role="status">{message}</p>}
-        <button className="forgot" type="button"
-          onClick={() => setMessage("Password reset needs a backend service. For this demo, sign in with the credential you created.")}>
-          Forgot password?
-        </button>
+        <Link className="forgot" href="/reset-password">Forgot password?</Link>
         <p className="signup">Don’t have an account? <Link href="/signup">Sign Up.</Link></p>
         <p className="demo-hint">Demo credential: <b>admin@hifipay.com</b> / <b>Hifi@1234</b></p>
       </section>

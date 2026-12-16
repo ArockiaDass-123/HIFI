@@ -396,6 +396,114 @@ form input:focus {
   }
 }
 
+/* ==========================================================================
+   Reset password page — exact frame geometry from the reference design
+   ========================================================================== */
+
+.reset-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 90% 20%, rgba(255, 156, 178, .8), transparent 35%),
+    radial-gradient(ellipse at 62% 40%, rgba(157, 72, 180, .72), transparent 38%),
+    linear-gradient(112deg, #321064 0%, #3b0874 46%, #7a328f 75%, #e58aa8 100%);
+}
+
+/* Frame: X 530, Y 154, W 452, H 431 */
+.reset-card {
+  position: absolute;
+  left: 530px;
+  top: 154px;
+  width: 452px;
+  height: 431px;
+  background: #f9f9f7;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(25, 0, 55, .08);
+  text-align: center;
+}
+
+.reset-card .brand {
+  position: absolute;
+  left: 116px;
+  top: 47px;
+  width: 219px;
+  height: 42px;
+  font-size: 48px;
+  line-height: 42px;
+}
+
+.reset-card .brand-mark {
+  width: 42px;
+  height: 42px;
+  font-size: 24px;
+}
+
+.reset-card h2 {
+  position: absolute;
+  left: 0;
+  top: 124px;
+  width: 100%;
+  margin: 0;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 25px;
+}
+
+.reset-copy {
+  position: absolute;
+  left: 50%;
+  top: 179px;
+  width: 312px;
+  transform: translateX(-50%);
+  margin: 0;
+  color: #5d5a63;
+  font-size: 14px;
+  line-height: 19px;
+}
+
+/* Input and button: 334 x 30 at 59px from each card edge */
+.reset-form {
+  position: absolute;
+  left: 59px;
+  top: 247px;
+  width: 334px;
+  gap: 29px;
+}
+
+.reset-form input {
+  height: 30px;
+  background: #f6f8f9;
+  font-size: 13px;
+}
+
+.reset-form .sign-in {
+  height: 29px;
+  margin-top: 0;
+  background: #b0babf;
+  font-size: 12px;
+}
+
+.reset-message {
+  position: absolute;
+  left: 59px;
+  top: 337px;
+  width: 334px;
+  margin: 0;
+  color: #5a237d;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.reset-return {
+  position: absolute;
+  left: 50%;
+  top: 368px;
+  transform: translateX(-50%);
+  color: #7411b5;
+  font-size: 15px;
+}
+
 /* Legacy dashboard placeholder styles. */
 .dashboard-placeholder {
   min-height: 100vh;
