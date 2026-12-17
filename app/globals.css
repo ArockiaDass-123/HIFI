@@ -1,7 +1,36 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
 
 /* ==========================================================================
-   Base styles and shared tokens
+   HIFI Pay — global stylesheet
+
+   HOW TO EDIT THIS FILE
+   - Each section is labelled. Find the page you want, then edit inside it only.
+   - Rules are in cascade order: a later rule wins over an earlier one of the
+     same specificity. Keep overrides BELOW the base rule they replace.
+   - One selector per line group, one declaration per line. This makes diffs
+     and small changes easy to read.
+   - The Payments page is pixel-locked to a 1512 x 982 frame. Numbers next to
+     its rules explain WHY that value exists — change them deliberately.
+   - Login / signup / reset / dashboard / payments do not share many classes,
+     so changing one page usually cannot break another.
+
+   CONTENTS
+     1. Base styles and shared tokens
+     2. Login page
+     3. Signup (create credential) page
+     4. Reset password page
+     5. Legacy dashboard placeholder
+     6. Login responsive rules
+     7. Merchant dashboard
+     8. Dashboard responsive rules
+     9. Payments page (one page, six interactive states)
+     9b. Shared auth flow pages (verify / forgot / reset / register)
+     9c. Shared merchant workspace shell (balances / payouts / customers / account)
+     9d. Wallet checkout (demo)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Base styles and shared tokens
    ========================================================================== */
 
 :root {
@@ -29,298 +58,7 @@ input {
   font: inherit;
 }
 
-/* ==========================================================================
-   Login page
-   ========================================================================== */
-
-.login-page {
-  min-height: 100vh;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(420px, 1fr) minmax(380px, 452px);
-  align-items: center;
-  gap: clamp(50px, 9vw, 150px);
-  padding: 70px max(7vw, 32px);
-  background:
-    radial-gradient(ellipse at 90% 20%, rgba(255, 156, 178, .8), transparent 35%),
-    radial-gradient(ellipse at 62% 40%, rgba(157, 72, 180, .72), transparent 38%),
-    linear-gradient(112deg, #321064 0%, #3b0874 46%, #7a328f 75%, #e58aa8 100%);
-}
-
-.wave-art {
-  position: absolute;
-  left: -176px;
-  top: 0;
-  width: 1689.21px;
-  height: 982px;
-  pointer-events: none;
-  opacity: .95;
-}
-
-.wave-art svg {
-  width: 100%;
-  height: 100%;
-}
-
-.intro {
-  position: relative;
-  z-index: 1;
-  color: #fff;
-  max-width: 510px;
-  justify-self: end;
-  width: 100%;
-}
-
-.eyebrow {
-  font-size: 29px;
-  margin: 0 0 8px;
-  font-weight: 400;
-  letter-spacing: -.8px;
-}
-
-.intro h1 {
-  margin: 0;
-  font-size: clamp(58px, 5.4vw, 82px);
-  line-height: 1.08;
-  font-weight: 300;
-  letter-spacing: -3px;
-}
-
-.intro h1 strong {
-  font-weight: 700;
-}
-
-.intro-copy {
-  max-width: 380px;
-  font-size: 16px;
-  line-height: 1.52;
-  margin: 30px 0 54px;
-}
-
-.benefits {
-  display: grid;
-  gap: 30px;
-  max-width: 460px;
-}
-
-.benefits h2 {
-  font-size: 15px;
-  margin: 0 0 8px;
-  font-weight: 700;
-}
-
-.benefits p {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-.benefits p span {
-  flex: 0 0 16px;
-  height: 16px;
-  border-radius: 50%;
-  display: inline-grid;
-  place-items: center;
-  color: #4b1682;
-  background: white;
-  font-size: 11px;
-  font-weight: 800;
-  margin-top: 3px;
-}
-
-.login-card {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 452px;
-  justify-self: start;
-  background: #fbfbfa;
-  border-radius: 16px;
-  padding: 48px 59px;
-  text-align: center;
-  box-shadow: 0 12px 35px rgba(25, 0, 55, .08);
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-/* Shared brand lockup, used on both auth pages and in the dashboard note. */
-.brand {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  font-size: 38px;
-  letter-spacing: -1.8px;
-  white-space: nowrap;
-}
-
-.brand b {
-  font-weight: 700;
-}
-
-.brand-mark {
-  width: 40px;
-  height: 40px;
-  border: 3px solid #111;
-  border-radius: 50%;
-  display: inline-grid;
-  place-items: center;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
-.welcome {
-  font-size: 23px;
-  margin: 0;
-}
-
-.login-card h3 {
-  font-size: 22px;
-  margin: 0;
-}
-
-.google-button {
-  width: 100%;
-  height: 44px;
-  background: #fff;
-  border: 1px solid #c7c7c7;
-  border-radius: 6px;
-  color: #777;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  cursor: pointer;
-}
-
-.google-g {
-  font-size: 25px;
-  font-weight: 700;
-  color: #4285f4;
-}
-
-.or {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  color: #222;
-}
-
-.or span {
-  height: 1px;
-  flex: 1;
-  background: #e4e4e4;
-}
-
-.or em {
-  font-style: normal;
-  font-size: 15px;
-}
-
-/* Form controls shared by the login and signup forms. */
-form {
-  display: grid;
-  gap: 24px;
-}
-
-form input {
-  height: 43px;
-  width: 100%;
-  border: 1px solid #c7c7c7;
-  border-radius: 5px;
-  background: white;
-  padding: 0 10px;
-  font-size: 16px;
-  color: #222;
-  outline: none;
-  box-shadow: inset 0 1px 2px #00000008;
-}
-
-form input:focus {
-  border-color: #7720b4;
-  box-shadow: 0 0 0 3px #7720b41c;
-}
-
-.password-wrap {
-  position: relative;
-}
-
-.password-wrap input {
-  padding-right: 55px;
-}
-
-.show-password {
-  position: absolute;
-  right: 7px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: 0;
-  background: transparent;
-  color: #777;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.sign-in {
-  height: 43px;
-  border: 0;
-  border-radius: 6px;
-  background: #aeb8bb;
-  color: #fff;
-  cursor: pointer;
-  margin-top: 1px;
-}
-
-.sign-in:hover {
-  background: #7420ad;
-}
-
-.forgot {
-  display: inline-block;
-  color: #7411b5;
-  margin-top: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.demo-hint {
-  margin: -10px 0 0;
-  color: #6f6a76;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.demo-hint b {
-  color: #4a087e;
-  font-weight: 650;
-}
-
-.signup {
-  margin: 0;
-  font-size: 15px;
-}
-
-.signup a {
-  color: #7411b5;
-}
-
-.form-message {
-  color: #5a237d;
-  font-size: 12px;
-  line-height: 1.4;
-  margin: 14px 0 -10px;
-}
-
+/* Screen-reader-only text (used for form labels). */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -334,7 +72,402 @@ form input:focus {
 }
 
 /* ==========================================================================
-   Create credential (signup) page
+   2. Login page
+   Measured to the 1512 x 982 dark sign-in reference:
+   - Marketing block starts near (176, 154)
+   - Card starts near (884, 154), size 452 x 745, radius 16, fill #F9F9F7
+   - Brand lockup: 216 x 45 area
+   - Heading stack: 204 x 84, 20px gap
+   - Google button / fields / sign-in button: 334px wide, 6px radius
+   ========================================================================== */
+
+.login-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(420px, 1fr) minmax(380px, 452px);
+  align-items: start;
+  gap: clamp(48px, 8vw, 198px);
+  padding: 154px max(7vw, 32px) 80px;
+  background:
+    radial-gradient(ellipse at 88% 18%, rgba(255, 164, 186, 0.78), transparent 34%),
+    radial-gradient(ellipse at 62% 42%, rgba(152, 58, 176, 0.72), transparent 38%),
+    linear-gradient(112deg, #2d0e5f 0%, #3b0874 45%, #7a328f 74%, #e58aa8 100%);
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+/* Decorative wave lines (background only). */
+.login-wave {
+  position: absolute;
+  left: -176px;
+  top: 0;
+  width: 1689px;
+  height: 982px;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.login-wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Left side: marketing copy */
+.login-marketing {
+  position: relative;
+  z-index: 1;
+  max-width: 510px;
+  justify-self: end;
+  width: 100%;
+  color: #fff;
+}
+
+.login-eyebrow {
+  margin: 0 0 10px;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.login-hero {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(58px, 5.2vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.login-hero-icon {
+  width: 74px;
+  height: 74px;
+  flex: 0 0 74px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-hero-icon svg {
+  width: 74px;
+  height: 74px;
+}
+
+.login-hero-icon circle {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+}
+
+.login-hero-wordmark {
+  font-weight: 300;
+}
+
+.login-hero-wordmark b {
+  font-weight: 700;
+}
+
+.login-hero-pay {
+  font-weight: 300;
+}
+
+.login-lead {
+  margin: 34px 0 18px;
+  max-width: 360px;
+  font-size: 24px;
+  line-height: 1.45;
+  font-weight: 400;
+  color: #f4ecfb;
+}
+
+.login-lead span {
+  color: #ffffff;
+}
+
+.login-sub {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #efe6f7;
+}
+
+/* Right side: sign-in card */
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 452px;
+  min-height: 745px;
+  justify-self: start;
+  background: #f9f9f7;
+  border: 1px solid #d8cfe3;
+  border-radius: 16px;
+  padding: 57px 59px 48px;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(25, 0, 55, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #111012;
+  margin-bottom: 40px;
+}
+
+.login-brand-icon {
+  width: 42px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-brand-icon svg {
+  width: 42px;
+  height: 30px;
+}
+
+.login-brand-icon circle {
+  fill: none;
+  stroke: #111012;
+  stroke-width: 1.8;
+}
+
+.login-brand-name {
+  font-size: 36px;
+  line-height: 45px;
+  font-weight: 400;
+  letter-spacing: -1px;
+  color: #111012;
+}
+
+.login-brand-name b {
+  font-weight: 700;
+}
+
+.login-heading {
+  width: 204px;
+  margin: 0 auto 40px;
+}
+
+.login-welcome {
+  margin: 0 0 8px;
+  font-size: 23px;
+  line-height: 32px;
+  font-weight: 400;
+  color: #111012;
+}
+
+.login-heading h2 {
+  margin: 0;
+  font-size: 23px;
+  line-height: 32px;
+  font-weight: 600;
+  color: #111012;
+}
+
+/* Google sign-in button */
+.login-google-btn {
+  width: 334px;
+  max-width: 100%;
+  height: 42px;
+  border: 1px solid #c7c7c7;
+  border-radius: 6px;
+  background: #fff;
+  color: #5f6368;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.login-google-btn:hover {
+  background: #fafafa;
+}
+
+.login-google-g {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+}
+
+.login-divider {
+  width: 332px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 40px 0;
+  color: #111012;
+}
+
+.login-divider span {
+  flex: 1;
+  height: 1px;
+  background: #d9d9d9;
+}
+
+.login-divider p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #111012;
+}
+
+/* Email / password form */
+.login-form {
+  width: 334px;
+  max-width: 100%;
+  display: grid;
+  gap: 40px;
+}
+
+.login-form input {
+  width: 100%;
+  height: 34px;
+  border: 0;
+  border-bottom: 1px solid #b0babf;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #252c32;
+  outline: none;
+}
+
+.login-form input::placeholder {
+  color: #6a7781;
+}
+
+.login-form input:focus {
+  border-bottom-color: #6200ee;
+  box-shadow: 0 1px 0 0 #6200ee;
+}
+
+.login-password-wrap {
+  position: relative;
+}
+
+.login-password-wrap input {
+  padding-right: 46px;
+}
+
+.login-show-password {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #6a7781;
+  font-size: 12px;
+  line-height: 16px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.login-show-password:hover {
+  color: #4a087e;
+}
+
+/* Sign in button: neutral by default, purple when ready (filled). */
+.login-submit {
+  width: 334px;
+  max-width: 100%;
+  height: 32px;
+  margin-top: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #b0babf;
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.login-submit.ready {
+  background: #6200ee;
+}
+
+.login-submit.ready:hover {
+  background: #4a00b8;
+}
+
+.login-message {
+  margin: 16px 0 0;
+  max-width: 334px;
+  font-size: 13px;
+  line-height: 20px;
+  color: #5a237d;
+}
+
+.login-demo-note {
+  margin: 14px 0 0;
+  max-width: 334px;
+  font-size: 12px;
+  line-height: 18px;
+  color: #6a7781;
+}
+
+.login-demo-note b {
+  color: #4a087e;
+  font-weight: 600;
+}
+
+.login-footer {
+  margin-top: auto;
+  padding-top: 40px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.login-forgot {
+  color: #7856e4;
+  font-size: 16px;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.login-forgot:hover {
+  text-decoration: underline;
+}
+
+.login-signup {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #252c32;
+}
+
+.login-signup a {
+  color: #7856e4;
+  text-decoration: none;
+}
+
+.login-signup a:hover {
+  text-decoration: underline;
+}
+/* ==========================================================================
+   3. Signup (create credential) page
    ========================================================================== */
 
 .signup-page {
@@ -397,7 +530,7 @@ form input:focus {
 }
 
 /* ==========================================================================
-   Reset password page — exact frame geometry from the reference design
+   4. Reset password page — exact frame geometry from the reference design
    ========================================================================== */
 
 .reset-page {
@@ -546,7 +679,9 @@ form input:focus {
 }
 
 /* ==========================================================================
-   Login page — responsive rules
+   6. Login page — responsive rules
+   The min-width:1360px block locks the card/marketing to the 1512x982 frame.
+   Smaller widths stack the layout for usability.
    ========================================================================== */
 
 @media (min-width: 1360px) {
@@ -556,9 +691,9 @@ form input:focus {
     padding: 0;
   }
 
-  .intro {
+  .login-marketing {
     position: absolute;
-    left: 150px;
+    left: 176px;
     top: 154px;
     max-width: 510px;
   }
@@ -568,88 +703,64 @@ form input:focus {
     left: 884px;
     top: 154px;
     width: 452px;
+    min-height: 745px;
   }
 }
 
 @media (max-width: 900px) {
   .login-page {
     grid-template-columns: 1fr;
-    gap: 38px;
+    gap: 36px;
     padding: 52px 24px;
   }
 
-  .intro {
+  .login-marketing {
     justify-self: center;
     max-width: 560px;
-  }
-
-  .intro-copy {
-    margin: 20px 0 30px;
-  }
-
-  .benefits {
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
   }
 
   .login-card {
     justify-self: center;
   }
 
-  .wave-art {
+  .login-wave {
     inset: 20% -2% 0;
+    width: auto;
+    height: auto;
   }
 }
 
 @media (max-width: 560px) {
   .login-page {
-    padding: 38px 18px;
-    gap: 30px;
+    padding: 36px 18px;
+    gap: 28px;
   }
 
-  .eyebrow {
+  .login-eyebrow {
     font-size: 22px;
+    line-height: 30px;
   }
 
-  .intro h1 {
+  .login-hero {
     font-size: 58px;
   }
 
-  .intro-copy {
-    font-size: 14px;
+  .login-lead {
+    font-size: 20px;
     max-width: 100%;
   }
 
-  .benefits {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .benefits p {
-    font-size: 14px;
-  }
-
   .login-card {
-    padding: 32px 24px 36px;
+    padding: 36px 24px 32px;
+    min-height: auto;
   }
 
-  .brand {
-    font-size: 32px;
-  }
-
-  .brand-mark {
-    width: 34px;
-    height: 34px;
-    font-size: 20px;
-  }
-
-  .welcome {
-    margin: 22px 0 20px;
+  .login-heading {
+    width: auto;
   }
 }
-
 /* ==========================================================================
-   HIFI Pay merchant dashboard
+   7. HIFI Pay merchant dashboard
    ========================================================================== */
 
 .dashboard-shell {
@@ -1077,7 +1188,7 @@ form input:focus {
 }
 
 /* ==========================================================================
-   Dashboard — responsive rules
+   8. Dashboard — responsive rules
    ========================================================================== */
 
 @media (max-width: 1200px) {
@@ -1112,27 +1223,7 @@ form input:focus {
   }
 }
 
-@media (min-width: 1360px) {
-  .login-page {
-    display: block;
-    min-height: 982px;
-    padding: 0;
-  }
-
-  .intro {
-    position: absolute;
-    left: 150px;
-    top: 154px;
-    max-width: 510px;
-  }
-
-  .login-card {
-    position: absolute;
-    left: 884px;
-    top: 154px;
-    width: 452px;
-  }
-}
+/* (removed duplicate login min-width:1360px block) */
 
 @media (max-width: 900px) {
   .dashboard-shell {
@@ -1316,4 +1407,1834 @@ form input:focus {
   .sales-card {
     padding: 23px 17px 12px;
   }
+}
+
+/* ==========================================================================
+   9. Payments page — measured to the Figma spec (1512 x 982)
+
+   This ONE page renders all six reference states. The .force-hover classes and
+   `?state=` values in page.jsx only force a state for review; real clicks and
+   hovers produce the same styles.
+
+   Quick map
+   - .payments-shell / .payments-sidebar / .payments-topbar : page frame
+   - .payments-tabs* / .add-filters* / .filter-menu*        : tabs + filter menu
+   - .date-filter-strip / .date-chip* / .date-editor*       : added Date filter
+   - .payments-table* / .col-* / .status-badge*             : results table
+   - .payments-footer / .payments-pagination               : count + paging
+   - final two @media blocks: safety for smaller screens (not Figma-measured)
+
+   Repeating values: purple #6200ee, divider #e5e9eb, muted text #4b5563,
+   soft surface #f6f8f9. Change them consistently across the subsections.
+   ========================================================================== */
+
+.payments-shell {
+  width: 1512px;
+  min-height: 982px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 274px 1238px;
+  background: #ffffff;
+  color: #111012;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+/* Sidebar */
+.payments-sidebar {
+  width: 274px;
+  min-height: 982px;
+  background: #ffffff;
+  border-right: 1px solid #e5e9eb;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.payments-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  margin: 0 0 32px 0;
+  color: #111012;
+}
+
+.payments-brand-mark {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #111012;
+}
+
+.payments-brand-name {
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: -0.5px;
+  font-weight: 400;
+}
+
+.payments-brand-name b {
+  font-weight: 700;
+}
+
+.payments-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.payments-nav-item {
+  width: 210px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #111012;
+  text-decoration: none;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  cursor: pointer;
+  text-align: left;
+}
+
+.payments-nav-item span {
+  display: block;
+}
+
+.payments-nav-item.active {
+  background: #6200ee;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.payments-nav-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 24px;
+}
+
+/* Top bar */
+.payments-main {
+  width: 1238px;
+  min-width: 0;
+  background: #ffffff;
+}
+
+.payments-topbar {
+  height: 88px;
+  background: #6200ee;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0;
+}
+
+.payments-topbar-title {
+  margin-left: 20px; /* 294 - 274 */
+  margin-top: 17px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  font-size: 36px;
+  line-height: 54px;
+  font-weight: 400;
+}
+
+.payments-topbar-actions {
+  margin-top: 22px;
+  margin-right: 32px; /* 1512 - (1384 + 96) */
+  width: 96px;
+  height: 44px;
+  display: flex;
+  gap: 8px;
+}
+
+.topbar-icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Content */
+.payments-content {
+  width: 1238px;
+}
+
+.payments-title-band {
+  height: 74px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.payments-title-band h1 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 54px;
+  font-weight: 600;
+  color: #111012;
+}
+
+/* 20px on every side; the old duplicate padding-top line is removed. */
+.payments-body {
+  padding: 20px;
+}
+
+.payments-area {
+  width: 1160px;
+  position: relative;
+}
+
+/* Tabs + Add filters */
+.payments-tabs-row {
+  width: 1160px;
+  height: 48px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e9eb;
+  background: #ffffff;
+}
+
+.payments-tabs {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  height: 48px;
+}
+
+.payments-tab {
+  height: 48px;
+  padding: 14px 0 0 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #4b5563;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.payments-tab.active {
+  color: #6200ee;
+  border-bottom-color: #6200ee;
+}
+
+.payments-tab-label {
+  display: block;
+}
+
+.add-filters-wrap {
+  position: relative;
+  margin-top: 0;
+}
+
+.add-filters-btn {
+  width: 138px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #e5e9eb;
+  border-radius: 6px;
+  background: #f6f8f9;
+  color: #6200ee;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 0 12px;
+}
+
+.add-filters-btn:hover,
+.add-filters-btn:focus-visible,
+.add-filters-btn.force-hover {
+  border-color: #6200ee;
+  outline: none;
+}
+
+/* Dropdown */
+.filter-menu {
+  position: absolute;
+  top: 46px;
+  right: 0;
+  width: 216px;
+  height: 48px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 20;
+  padding: 8px 0;
+}
+
+.filter-menu-pointer {
+  position: absolute;
+  top: -6px;
+  right: 24px;
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  transform: rotate(45deg);
+  box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.filter-menu-item {
+  width: 100%;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0 0 0 20px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: #252c32;
+  cursor: pointer;
+}
+
+.filter-menu-item:hover,
+.filter-menu-item:focus-visible,
+.filter-menu-item.force-hover {
+  background: #f6f8f9;
+  color: #6200ee;
+  outline: none;
+}
+
+/* Date filter strip */
+.date-filter-strip {
+  width: 1160px;
+  height: 64px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e9eb;
+  background: #ffffff;
+}
+
+.date-filter-left {
+  padding-top: 16px;
+}
+
+.date-chip-wrap {
+  position: relative;
+}
+
+.date-chip {
+  width: 85px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 1px dashed #b0babf;
+  background: #f9f9f7;
+  color: #6a7781;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.date-chip:hover,
+.date-chip:focus-visible,
+.date-chip.force-hover {
+  border-color: #6200ee;
+  color: #6200ee;
+  outline: none;
+}
+
+.date-chip:hover svg,
+.date-chip:focus-visible svg,
+.date-chip.force-hover svg {
+  color: #6200ee;
+}
+
+.clear-filters-btn {
+  margin-top: 16px;
+  width: 149px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #e5e9eb;
+  border-radius: 6px;
+  background: #f6f8f9;
+  color: #6200ee;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  cursor: pointer;
+  padding: 0 12px;
+}
+
+.clear-filters-btn:hover,
+.clear-filters-btn:focus-visible {
+  border-color: #6200ee;
+  outline: none;
+}
+
+/* Date editor (linked component) */
+.date-editor {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 334px;
+  min-height: 286px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  z-index: 30;
+}
+
+.date-editor-header {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #111012;
+  margin-bottom: 16px;
+}
+
+.date-editor-label {
+  font-size: 13px;
+  line-height: 18px;
+  color: #6a7781;
+  margin-bottom: 8px;
+}
+
+.date-editor-select {
+  height: 36px;
+  border: 1px solid #e5e9eb;
+  border-radius: 6px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  color: #252c32;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.date-editor-row {
+  display: grid;
+  grid-template-columns: 1fr 56px 72px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.date-editor-select.small {
+  margin-bottom: 0;
+  height: 36px;
+  font-size: 13px;
+}
+
+.date-editor-input {
+  height: 36px;
+  border: 1px solid #e5e9eb;
+  border-radius: 6px;
+  padding: 0 8px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 14px;
+  color: #252c32;
+}
+
+.date-editor-tz {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: #6a7781;
+  margin-bottom: 18px;
+}
+
+.tz-label {
+  color: #6a7781;
+}
+
+.tz-radio {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 13px;
+  color: #252c32;
+  cursor: pointer;
+}
+.tz-radio.muted {
+  color: #6a7781;
+}
+
+.tz-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #6200ee;
+  background: #6200ee;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.tz-dot.empty {
+  background: #fff;
+  border-color: #b0babf;
+  box-shadow: none;
+}
+
+.date-apply-btn {
+  width: 100%;
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background: #6200ee;
+  color: #fff;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Table */
+.payments-table-wrap {
+  width: 1160px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.payments-table {
+  width: 1160px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+.payments-table th,
+.payments-table td {
+  height: 48px;
+  padding: 0;
+  border-bottom: 1px solid #e5e9eb;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.payments-table th {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #111012;
+}
+
+/* Column widths must add up to 1160px (the table width). */
+.col-amount { width: 128px; }
+.col-currency { width: 48px; }
+.col-status { width: 152px; }
+.col-description { width: 324px; }
+.col-customer { width: 324px; }
+.col-date { width: 184px; }
+
+.amount-cell {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #111012;
+}
+
+.currency-cell,
+.customer-cell {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #4b5563;
+}
+
+.description-cell,
+.date-cell {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #252c32;
+}
+
+.customer-cell,
+.description-cell,
+.date-cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-row td {
+  color: #4b5563;
+  font-size: 16px;
+  padding: 20px 0;
+}
+
+/* Status badges */
+.status-badge {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Widths are sized to the label + icon at 16px Poppins semibold. */
+.status-badge.pending {
+  width: 107px;
+  color: #876401;
+  background: rgba(255, 202, 15, 0.05);
+}
+
+.status-badge.succeeded {
+  width: 131px;
+  color: #0e5d33;
+  background: rgba(14, 93, 51, 0.05);
+}
+
+.status-badge.canceled {
+  width: 119px;
+  color: #c41200;
+  background: rgba(196, 18, 0, 0.05);
+}
+
+.status-badge.failed {
+  width: 100px;
+  color: #c41200;
+  background: rgba(196, 18, 0, 0.05);
+}
+
+.status-badge.refunded {
+  width: 120px;
+  color: #0e5d33;
+  background: rgba(14, 93, 51, 0.05);
+}
+
+/* Footer */
+.payments-footer {
+  margin-top: 85px; /* places count at y=843 from frame top in default state */
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.payments-area.has-date-strip .payments-footer {
+  margin-top: 21px; /* keeps footer at y=843 after the 64px strip moves rows down */
+}
+
+.payments-count {
+  width: 180px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.payments-pagination {
+  width: 210px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.payments-footer-spacer {
+  width: 180px;
+}
+
+.page-arrow,
+.page-num {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 24px;
+  color: #4b5563;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-arrow {
+  width: 16px;
+  height: 16px;
+  color: #4b5563;
+}
+
+.page-arrow:disabled {
+  color: #b0babf;
+  cursor: default;
+}
+
+.page-num {
+  width: 24px;
+  height: 24px;
+}
+
+.page-num.active {
+  background: #e5e9eb;
+  border-radius: 50%;
+  color: #111012;
+}
+
+/* Opening reference shell variant */
+.payments-shell.shell-gradient .payments-topbar {
+  position: relative;
+  background: linear-gradient(90deg, #6200ee 0%, #9747ff 100%);
+}
+.payments-shell.shell-gradient .payments-sidebar .payments-brand-mark,
+.payments-shell.shell-gradient .payments-sidebar .payments-brand-name {
+  color: #111012;
+}
+.payments-shell.shell-gradient .payments-nav-item.active {
+  background: linear-gradient(90deg, #6200ee 0%, #9747ff 100%);
+}
+
+/* Responsive safety (not Figma-measured breakpoints). */
+@media (max-width: 1511px) {
+  .payments-shell {
+    width: 100%;
+    grid-template-columns: 274px minmax(0, 1fr);
+  }
+
+  .payments-main,
+  .payments-content {
+    width: 100%;
+  }
+
+  .payments-area,
+  .payments-tabs-row,
+  .date-filter-strip,
+  .payments-table-wrap,
+  .payments-table {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1100px) {
+  .payments-shell {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .payments-sidebar {
+    width: 72px;
+    padding: 20px 12px;
+    align-items: center;
+  }
+
+  .payments-brand-name,
+  .payments-nav-item span {
+    display: none;
+  }
+
+  .payments-nav-item {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .payments-topbar-title {
+    margin-left: 16px;
+    font-size: 28px;
+  }
+
+  .payments-body {
+    padding: 16px;
+  }
+
+  .payments-footer {
+    gap: 16px;
+  }
+
+  .payments-footer-spacer {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   9b. Shared auth flow pages (verify / forgot / reset / register)
+   These use the same purple wave background as login, but with a centered card.
+   ========================================================================== */
+
+.auth-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(ellipse at 90% 20%, rgba(255, 156, 178, .8), transparent 35%),
+    radial-gradient(ellipse at 62% 40%, rgba(157, 72, 180, .72), transparent 38%),
+    linear-gradient(112deg, #321064 0%, #3b0874 46%, #7a328f 75%, #e58aa8 100%);
+}
+
+.auth-wave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .95;
+}
+
+.auth-wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 452px;
+  background: #f9f9f7;
+  border-radius: 16px;
+  padding: 48px 56px;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(25, 0, 55, .1);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.auth-card.wide {
+  max-width: 520px;
+}
+
+/* Brand used by the new auth components */
+.hifi-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #111012;
+}
+
+.hifi-brand-rings {
+  width: 40px;
+  height: 28px;
+  position: relative;
+  flex: 0 0 40px;
+}
+
+.hifi-brand-rings span {
+  position: absolute;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid #111012;
+  border-radius: 50%;
+}
+
+.hifi-brand-rings span:first-child { left: 0; }
+.hifi-brand-rings span:last-child { right: 0; }
+
+.hifi-brand-wordmark {
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  font-weight: 400;
+}
+
+.hifi-brand-wordmark strong {
+  font-weight: 700;
+}
+
+.auth-card-copy h1 {
+  margin: 6px 0 10px;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  color: #111012;
+}
+
+.auth-card-copy p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: #4b5563;
+}
+
+.auth-card-eyebrow {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6200ee;
+}
+
+.code-input {
+  text-align: center;
+  font-size: 24px !important;
+  letter-spacing: 0.35em;
+  font-weight: 600;
+}
+
+.primary-auth-btn {
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: #b0babf;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.primary-auth-btn.ready {
+  background: #6200ee;
+}
+
+.primary-auth-btn.ready:hover {
+  background: #4a00b8;
+}
+
+.primary-auth-btn:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.secondary-auth-btn {
+  height: 44px;
+  border: 1px solid #b0babf;
+  border-radius: 6px;
+  background: transparent;
+  color: #4b5563;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.secondary-auth-btn:hover {
+  border-color: #6200ee;
+  color: #6200ee;
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.auth-links {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.auth-links a {
+  color: #7411b5;
+}
+
+.auth-links p {
+  margin: 0;
+  color: #4b5563;
+}
+
+.auth-message {
+  margin: 0;
+  color: #5a237d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.demo-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #6a7781;
+}
+
+.demo-note b {
+  color: #4a087e;
+}
+
+/* Make auth-page forms stack the same as the login card */
+.auth-card .sign-in-form {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-card .sign-in-form input {
+  height: 43px;
+  width: 100%;
+  border: 1px solid #c7c7c7;
+  border-radius: 5px;
+  background: #fff;
+  padding: 0 12px;
+  font-size: 16px;
+  color: #222;
+  outline: none;
+}
+
+.auth-card .sign-in-form input:focus {
+  border-color: #7720b4;
+  box-shadow: 0 0 0 3px #7720b41c;
+}
+
+/* Reuse password-wrap inside auth-card */
+.auth-card .password-wrap {
+  position: relative;
+}
+
+.auth-card .password-wrap input {
+  padding-right: 56px;
+}
+
+.auth-card .show-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #777;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   9c. Shared merchant workspace shell (Balances / Payouts / Customers / Account)
+   Uses the same 274px sidebar + 88px purple header language as the Payments page.
+   ========================================================================== */
+
+.merchant-shell {
+  width: 1512px;
+  min-height: 982px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 274px 1238px;
+  background: #fff;
+  color: #111012;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+.merchant-sidebar {
+  width: 274px;
+  min-height: 982px;
+  background: #fff;
+  border-right: 1px solid #e5e9eb;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.merchant-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #111012;
+  text-decoration: none;
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: -0.5px;
+  margin-bottom: 32px;
+}
+
+.merchant-brand b { font-weight: 700; }
+.merchant-brand-symbol { display: inline-flex; }
+
+.merchant-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.merchant-nav-item {
+  width: 210px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #111012;
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 24px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.merchant-nav-item.active {
+  background: #6200ee;
+  color: #fff;
+  font-weight: 700;
+}
+
+.merchant-nav-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 24px;
+}
+
+.merchant-main {
+  width: 1238px;
+  min-width: 0;
+  background: #fff;
+}
+
+.merchant-header {
+  height: 88px;
+  background: #6200ee;
+  color: #fff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0;
+}
+
+.merchant-header h1 {
+  margin: 17px 0 0 20px;
+  font-size: 36px;
+  line-height: 54px;
+  font-weight: 400;
+}
+
+.merchant-header-actions {
+  margin: 22px 32px 0 0;
+  display: flex;
+  gap: 8px;
+}
+
+.merchant-header-actions button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.merchant-content {
+  padding: 24px 20px 40px;
+}
+
+/* Shared page building blocks */
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 1160px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e5e9eb;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.panel-eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 20px;
+  color: #6a7781;
+  font-weight: 500;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  color: #111012;
+}
+
+.panel-title.big {
+  font-size: 36px;
+  line-height: 44px;
+}
+
+.panel-sub {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: #4b5563;
+}
+
+.primary-action {
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 6px;
+  background: #6200ee;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.primary-action:hover { background: #4a00b8; }
+.primary-action.small { height: 36px; padding: 0 16px; }
+
+.secondary-action {
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid #b0babf;
+  border-radius: 6px;
+  background: #fff;
+  color: #4b5563;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.secondary-action:hover { border-color: #6200ee; color: #6200ee; }
+
+/* Balance cards */
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Simple tables (balances / payouts / customers / details) */
+.simple-table-wrap {
+  overflow-x: auto;
+}
+
+.simple-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.simple-table th,
+.simple-table td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e9eb;
+  vertical-align: middle;
+}
+
+.simple-table th {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #6a7781;
+}
+
+.simple-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.strong-cell { font-weight: 600; color: #111012; }
+.amount-positive { color: #0e5d33; font-weight: 600; }
+.empty-cell { color: #6a7781; padding: 28px 12px; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pill.ok { color: #0e5d33; background: rgba(14, 93, 51, 0.08); }
+.pill.warn { color: #876401; background: rgba(255, 202, 15, 0.12); }
+
+.table-link {
+  color: #6200ee;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.table-link:hover { text-decoration: underline; }
+
+.back-link {
+  color: #6200ee;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Detail grid */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 32px;
+  margin: 0;
+}
+
+.detail-grid dt {
+  font-size: 13px;
+  line-height: 20px;
+  color: #6a7781;
+  margin-bottom: 4px;
+}
+
+.detail-grid dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #111012;
+  font-weight: 500;
+}
+
+.timeline {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.timeline li {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e5e9eb;
+  font-size: 15px;
+}
+
+.timeline li:last-child { border-bottom: 0; padding-bottom: 0; }
+.timeline span { color: #6a7781; }
+
+/* Customers */
+.customers-header { align-items: flex-end; }
+.search-field input {
+  width: 320px;
+  height: 40px;
+  border: 1px solid #c7c7c7;
+  border-radius: 6px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 15px;
+}
+
+.search-field input:focus {
+  outline: none;
+  border-color: #7720b4;
+  box-shadow: 0 0 0 3px #7720b41c;
+}
+
+.collapse-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111012;
+  cursor: pointer;
+  text-align: left;
+}
+
+.collapse-body { margin-top: 20px; }
+
+/* Account */
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.account-card {
+  border: 1px solid #e5e9eb;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.account-card h3 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  color: #111012;
+}
+
+.account-list {
+  margin: 0 0 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.account-list dt { font-size: 13px; color: #6a7781; margin-bottom: 2px; }
+.account-list dd { margin: 0; font-size: 15px; color: #111012; }
+
+.account-form { display: grid; gap: 14px; }
+.account-form label span { display: block; font-size: 13px; color: #6a7781; margin-bottom: 6px; }
+.account-form input {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #c7c7c7;
+  border-radius: 6px;
+  padding: 0 12px;
+  font: inherit;
+}
+.account-form input:disabled { background: #f6f8f9; color: #6a7781; }
+.account-form-actions { display: flex; gap: 10px; margin-top: 4px; }
+
+@media (max-width: 1511px) {
+  .merchant-shell { width: 100%; grid-template-columns: 274px minmax(0, 1fr); }
+  .merchant-main, .page-stack { width: 100%; }
+  .balance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1100px) {
+  .merchant-shell { grid-template-columns: 72px minmax(0, 1fr); }
+  .merchant-sidebar { width: 72px; padding: 20px 12px; align-items: center; }
+  .merchant-brand span:last-child, .merchant-nav-item span { display: none; }
+  .merchant-nav-item { width: 44px; justify-content: center; padding: 0; }
+  .merchant-header h1 { margin-left: 16px; font-size: 28px; }
+  .merchant-content { padding: 16px; }
+  .detail-grid, .account-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   9d. Wallet checkout (demo)
+   A simple two-panel dialog: method picker on the left, order/review on the right.
+   ========================================================================== */
+
+.wallet-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  background: #f3f4f6;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+.wallet-dialog {
+  width: min(737px, 100%);
+  min-height: 560px;
+  background: #fff;
+  border: 1px solid #e5e9eb;
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 274px minmax(0, 1fr);
+  box-shadow: 0 16px 40px rgba(17, 16, 18, 0.08);
+}
+
+.wallet-rail {
+  background: #f6f8f9;
+  border-right: 1px solid #e5e9eb;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wallet-rail-brand .hifi-brand-wordmark {
+  font-size: 28px;
+}
+
+.wallet-rail-brand .hifi-brand-rings {
+  width: 34px;
+  height: 24px;
+}
+
+.wallet-rail-brand .hifi-brand-rings span {
+  width: 20px;
+  height: 20px;
+}
+
+.wallet-rail-title {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.wallet-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wallet-method {
+  height: 40px;
+  border: 1px solid #d8dde1;
+  border-radius: 6px;
+  background: #fff;
+  color: #252c32;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+.wallet-method:hover {
+  border-color: #6200ee;
+}
+
+.wallet-method.active {
+  border-color: #6200ee;
+  background: #f5f0ff;
+  color: #6200ee;
+  font-weight: 500;
+}
+
+.wallet-rail-note {
+  margin-top: auto;
+  font-size: 12px;
+  line-height: 18px;
+  color: #6a7781;
+}
+
+.wallet-panel {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.wallet-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.wallet-panel-header h1 {
+  margin: 6px 0 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  color: #111012;
+}
+
+.wallet-close {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.wallet-close:hover {
+  background: #f6f8f9;
+  color: #111012;
+}
+
+.wallet-order {
+  border: 1px solid #e5e9eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  padding: 16px 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.wallet-order-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+  color: #4b5563;
+}
+
+.wallet-order-row b {
+  color: #111012;
+  font-weight: 500;
+}
+
+.wallet-order-row.total {
+  padding-top: 10px;
+  border-top: 1px solid #e5e9eb;
+  font-weight: 500;
+}
+
+.wallet-order-row.total b {
+  font-weight: 700;
+}
+
+.wallet-step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wallet-step-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6a7781;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wallet-selected {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid #e5e9eb;
+  border-radius: 8px;
+}
+
+.wallet-selected-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #6200ee;
+  flex: 0 0 10px;
+}
+
+.wallet-selected b {
+  display: block;
+  font-size: 16px;
+  color: #111012;
+  margin-bottom: 4px;
+}
+
+.wallet-selected p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: #4b5563;
+}
+
+.wallet-review-box {
+  border: 1px solid #e5e9eb;
+  border-radius: 8px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.wallet-review-box p {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+}
+
+.wallet-review-box span { color: #6a7781; }
+.wallet-review-box b { color: #111012; font-weight: 500; }
+
+.wallet-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 22px;
+  color: #4b5563;
+}
+
+.wallet-consent input {
+  margin-top: 4px;
+}
+
+.inline-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #6200ee;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.wallet-processing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.wallet-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid #e5e9eb;
+  border-top-color: #6200ee;
+  border-radius: 50%;
+  animation: wallet-spin 0.9s linear infinite;
+}
+
+@keyframes wallet-spin {
+  to { transform: rotate(360deg); }
+}
+
+.wallet-processing-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111012;
+}
+
+.wallet-processing-copy {
+  margin: 0;
+  max-width: 340px;
+  font-size: 14px;
+  line-height: 22px;
+  color: #4b5563;
+}
+
+.wallet-processing .wallet-review-box {
+  width: 100%;
+  text-align: left;
+}
+
+@media (max-width: 800px) {
+  .wallet-dialog {
+    grid-template-columns: 1fr;
+  }
+
+  .wallet-rail {
+    border-right: 0;
+    border-bottom: 1px solid #e5e9eb;
+  }
+}
+
+/* Wallet field (email/address input) */
+.wallet-field {
+  display: grid;
+  gap: 8px;
+}
+
+.wallet-field span {
+  font-size: 13px;
+  color: #6a7781;
+  font-weight: 500;
+}
+
+.wallet-field input {
+  width: 100%;
+  height: 42px;
+  border: 1px solid #c7c7c7;
+  border-radius: 6px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 15px;
+  color: #111012;
+  background: #fff;
+}
+
+.wallet-field input:focus {
+  outline: none;
+  border-color: #7720b4;
+  box-shadow: 0 0 0 3px #7720b41c;
+}
+
+/* Slide-to-confirm (visual match for the control, but implemented as a button
+   so it works with keyboard and assistive tech). */
+.slide-confirm {
+  position: relative;
+  width: 100%;
+  height: 52px;
+  border: 1px solid #d8dde1;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #6a7781;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0 20px 0 60px;
+  text-align: center;
+}
+
+.slide-confirm.ready {
+  border-color: #6200ee;
+  color: #6200ee;
+  background: #f7f2ff;
+}
+
+.slide-confirm-knob {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #b0babf;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide-confirm.ready .slide-confirm-knob {
+  background: #6200ee;
+}
+
+.slide-confirm:hover.ready {
+  box-shadow: 0 0 0 3px rgba(98, 0, 238, 0.08);
+}
+
+.slide-confirm:focus-visible {
+  outline: 2px solid #6200ee;
+  outline-offset: 2px;
 }

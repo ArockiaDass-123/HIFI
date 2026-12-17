@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { endSession, hasSession } from "../lib/demoAuth";
 
@@ -75,11 +76,18 @@ export default function DashboardPage() {
     }
   }, [router]);
 
-  const nav = [["Dashboard","home"],["Balances","wallet"],["Customers","users"],["Payments","card"],["Payouts","payout"],["My Account","user"]];
+  const nav = [
+    ["Dashboard","home","/dashboard"],
+    ["Balances","wallet","/balances"],
+    ["Customers","users","/customers"],
+    ["Payments","card","/dashboard/payments"],
+    ["Payouts","payout","/payouts"],
+    ["My Account","user","/account"],
+  ];
   if (!authenticated) return null;
   return <main className="dashboard-shell">
-    <aside className="sidebar"><div className="sidebar-brand"><b>HIFI</b> Pay</div><nav>{nav.map(([label,icon])=><button key={label} onClick={()=>setActive(label)} className={`nav-item ${active===label?"active":""}`}><Icon name={icon}/><span>{label}</span></button>)}</nav><div className="sidebar-bottom"><button className="nav-item" onClick={()=>setActive("Documentation")}><Icon name="book"/><span>Documentation</span></button><button className="nav-item" onClick={()=>{endSession();router.replace("/login");}}><Icon name="logout"/><span>Log Out</span></button></div></aside>
-    <section className="dashboard-main"><header className="topbar"><div>{active === "Dashboard" ? "Nike" : active}</div><div className="topbar-actions"><button aria-label="Messages"><Icon name="chat" size={19}/></button><button aria-label="Profile"><Icon name="user" size={20}/></button></div></header>
+    <aside className="sidebar"><div className="sidebar-brand"><b>HIFI</b> Pay</div><nav>{nav.map(([label,icon,href])=>{ const isActive = label === "Dashboard"; return <Link key={label} href={href} className={`nav-item ${isActive?"active":""}`} aria-current={isActive?"page":undefined}><Icon name={icon}/><span>{label}</span></Link>; })}</nav><div className="sidebar-bottom"><button className="nav-item" type="button" onClick={()=>window.alert("Demo: documentation link is not connected.")}><Icon name="book"/><span>Documentation</span></button><button className="nav-item" type="button" onClick={()=>{endSession();router.replace("/login");}}><Icon name="logout"/><span>Log Out</span></button></div></aside>
+    <section className="dashboard-main"><header className="topbar"><div>Nike</div><div className="topbar-actions"><button aria-label="Messages" onClick={()=>window.alert("Demo: messages panel is not connected.")}><Icon name="chat" size={19}/></button><button aria-label="Profile" onClick={()=>router.push("/account")}><Icon name="user" size={20}/></button></div></header>
       <div className="dashboard-content"><section className="stats-card">
         <article className="stat-item"><div><h3>Total Purchases</h3><p><span>↗</span> +32.6%</p><strong>7,890</strong></div><Sparkline color="#7b22d9" fill="#a96bea" variant={0}/></article>
         <article className="stat-item"><div><h3>Total Volume</h3><p><span>↗</span> +22.7%</p><strong>$72,190.13</strong></div><Sparkline color="#5681ed" fill="#83a9ff" variant={1}/></article>
