@@ -133,6 +133,7 @@ input {
   align-items: center;
   justify-content: center;
 }
+.login-hero-icon .login-brand-img { width: 41px; height: 41px; display: block; }
 .login-hero-icon svg { width: 56px; height: 56px; }
 .login-hero-icon circle { fill: none; stroke: #ffffff; stroke-width: 1.6; }
 
@@ -230,6 +231,7 @@ input {
   width: 216px;
   height: 45px;
   display: block;
+  image-rendering: auto;
 }
 
 .login-heading {

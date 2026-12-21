@@ -122,7 +122,7 @@ export default function LoginPage() {
         <p className="login-eyebrow">Get started with</p>
         <h1 className="login-hero" aria-label="HIFI Pay">
           <span className="login-hero-icon" aria-hidden="true">
-            <img className="login-brand-img" src="/Logo.png" width={41} height={41} alt="" />
+            <img className="login-brand-img" src="/design-references/logo-icon.png" width={41} height={41} alt="" />
           </span>
           <span className="login-hero-wordmark">
             <span className="login-hero-hifi">HIFI</span>
