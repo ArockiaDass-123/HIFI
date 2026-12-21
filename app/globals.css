@@ -226,23 +226,11 @@ input {
   color: #111012;
   text-decoration: none;
 }
-.login-brand-icon {
-  width: 41px;
-  height: 41px;
-  flex: 0 0 41px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.login-brand-lockup {
+  width: 216px;
+  height: 45px;
+  display: block;
 }
-.login-brand-img { width: 41px; height: 41px; display: block; }
-.login-brand-name {
-  width: 190px;
-  height: 65px;
-  margin-left: 1px;  /* wordmark bbox aligned to the 41px supplied mark */
-  margin-top: -8px;  /* wordmark cap-height aligned to the supplied mark */
-  color: #111012;
-}
-.login-brand-name svg { width: 190px; height: 65px; display: block; }
 
 .login-heading {
   width: 204px;
@@ -283,14 +271,14 @@ input {
 }
 .login-google-btn:hover { background: #fafafa; }
 .login-google-g {
-  width: 24px;
-  height: 24.49px;
+  width: 24.00119972229004px;
+  height: 24.4898681640625px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 24px;
+  flex: 0 0 24.00119972229004px;
 }
-.login-google-g svg { display: block; width: 24px; height: 24px; }
+.login-google-logo { display: block; width: 24.00119972229004px; height: 24.4898681640625px; }
 .login-google-label {
   transform: translate(-1px, 1px);
   font-size: 16px;
