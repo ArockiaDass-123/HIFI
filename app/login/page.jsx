@@ -121,16 +121,25 @@ export default function LoginPage() {
       <section className="login-marketing" aria-label="HIFI Pay onboarding">
         <p className="login-eyebrow">Get started with</p>
         <h1 className="login-hero" aria-label="HIFI Pay">
-          <span className="login-hero-icon" aria-hidden="true">
-            <img className="login-brand-img" src="/design-references/logo-icon.png" width={41} height={41} alt="" />
-          </span>
-          <span className="login-hero-wordmark">
-            <span className="login-hero-hifi">HIFI</span>
-            <span className="login-hero-pay"> pay</span>
-          </span>
+          <img
+            className="login-hero-lockup"
+            src="/design-references/pay-white.png"
+            width={303.95}
+            height={77}
+            alt=""
+            aria-hidden="true"
+          />
         </h1>
         <p className="login-lead">
-          We are onboarding select merchants for H2 2023. Please fill out our onboarding form to request access and we will be in touch within 24 hours.
+          <span className="sr-only">We are onboarding select merchants for H2 2023. Please fill out our onboarding form to request access and we will be in touch within 24 hours.</span>
+          <img
+            className="login-lead-art"
+            src="/design-references/para-white.png"
+            width={352}
+            height={85}
+            alt=""
+            aria-hidden="true"
+          />
         </p>
 
         <div className="login-benefits" aria-label="Benefits">
@@ -248,7 +257,8 @@ export default function LoginPage() {
         <div className="login-footer">
           <Link className="login-forgot" href="/forgot-password">Forgot password?</Link>
           <p className="login-signup">
-            Don&apos;t have an account? <Link href="/signup">Sign Up.</Link>
+            <span className="login-signup-text">Don&apos;t have an account?</span>
+            <Link className="login-signup-link" href="/signup">Sign Up.</Link>
           </p>
           <FooterLine />
         </div>

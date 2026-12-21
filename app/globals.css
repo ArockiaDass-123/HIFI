@@ -118,11 +118,18 @@ input {
 }
 
 .login-hero {
-  margin: 15px 0 0; /* visual gap to wordmark area (wordmark at y=53 in column) */
+  margin: 27px 0 0; /* Figma pay-white.png lockup starts at y=207 => column top + 53 */
   display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 70px;
+  align-items: flex-start;
+  gap: 0;
+  min-height: 77px;
+  height: 77px;
+}
+.login-hero-lockup {
+  width: 303.95px;
+  height: 77px;
+  display: block;
+  max-width: 100%;
 }
 
 .login-hero-icon {
@@ -133,7 +140,12 @@ input {
   align-items: center;
   justify-content: center;
 }
-.login-hero-icon .login-brand-img { width: 41px; height: 41px; display: block; }
+.login-hero-icon .login-brand-img {
+  width: 41px;
+  height: 41px;
+  display: block;
+  filter: brightness(0) invert(1); /* supplied dark asset shown white on dark hero */
+}
 .login-hero-icon svg { width: 56px; height: 56px; }
 .login-hero-icon circle { fill: none; stroke: #ffffff; stroke-width: 1.6; }
 
@@ -150,16 +162,18 @@ input {
 .login-hero-pay { font-weight: 300; margin-left: 10px; }
 
 .login-lead {
-  margin: 42px 0 0; /* intro at y=162 relative to column top; hero occupies ~130px */
-  max-width: 355px;
-  font-size: 16px;
-  line-height: normal; /* Figma Auto */
-  font-weight: 500;
+  width: 352px;
+  height: 85px;
+  margin: 30px 0 0; /* exact Figma paragraph box: y=314 after the 303.95x77 lockup */
+  max-width: none;
+  font-size: 0; /* text kept only for assistive technology */
+  line-height: 0;
   color: #ffffff;
 }
+.login-lead-art { display: block; width: 352px; height: 85px; max-width: 100%; }
 
 .login-benefits {
-  margin-top: 52px; /* benefit section begins at y=312 relative to col; lead ends ~245 */
+  margin-top: 61px; /* keeps first benefit title at y=465 after the exact paragraph box */
   display: flex;
   flex-direction: column;
   gap: 23px; /* matches measured 107px group pitch */
@@ -430,32 +444,60 @@ input {
 }
 .login-demo-note b { color: #4b5563; font-weight: 500; }
 
-/* Footer: Forgot password at y=632.75 (40px below CTA), account line at y=663.75 (7px gap) */
+/* Footer frame: 315 x 55 (spec images 2/3/4/5). */
 .login-footer {
+  position: relative;
+  width: 315px;
+  height: 55px;
   margin-top: 40px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
 }
-.login-forgot,
-.login-signup a {
-  color: #7856e4; /* empty Complete sign-in uses #7856E4 */
+.login-forgot {
+  position: absolute;
+  left: 69.18px;
+  top: 0;
+  width: 176.65px;
+  height: 24px;
+  color: #6200ee;
   font-size: 16px;
   line-height: 24px;
   font-weight: 400;
+  text-align: center;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 0;
 }
-.login-forgot:hover,
-.login-signup a:hover { color: #6200ee; }
 .login-signup {
+  position: absolute;
+  left: 0;
+  top: 31px;
+  width: 315px;
+  height: 24px;
   margin: 0;
   font-size: 16px;
   line-height: 24px;
   font-weight: 400;
-  color: #252c32;
+  color: #111012;
 }
+.login-signup-text {
+  position: absolute;
+  left: 32px;
+  top: 0;
+  width: 191px;
+  height: 24px;
+  text-align: center;
+}
+.login-signup-link {
+  position: absolute;
+  left: 226.5px;
+  top: 0;
+  width: 64px;
+  height: 24px;
+  color: #6200ee;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 0;
+}
+.login-forgot:hover,
+.login-signup-link:hover { color: #6200ee; }
 .login-footer-art { display: none; }
 /* ==========================================================================
    3. Signup (create credential) page
@@ -785,16 +827,12 @@ input {
 
   .login-card.compact .login-footer {
     position: absolute;
-    left: 58px;
-    top: 511px; /* integer pixel keeps link text crisp */
-    width: 334px;
+    left: 67.5px; /* centered 315x55 footer frame, offset by the 1px card border */
+    top: 511px;
+    width: 315px;
+    height: 55px;
     margin: 0;
     padding: 0;
-    gap: 8px;
-  }
-
-  .login-card.compact .login-signup {
-    transform: translate(4px, -1px); /* Frame 4262: signup line sits 4px right, 1px up */
   }
 }
 
