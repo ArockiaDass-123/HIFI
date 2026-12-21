@@ -87,8 +87,7 @@ input {
   color: #fff;
 }
 
-/* Artwork layer (spec: 4096x2384 source, image layer at -176,0 sized 1689.21x982, FILL, clipped to 1512x982).
-   Original isolated artwork not in repo; gradient+wave approximates the dark-wave look. */
+/* Artwork layer (spec: 4096x2384 source, image layer at -176,0 sized 1689.21x982, FILL, clipped to 1512x982). */
 .login-wave {
   position: absolute;
   left: -176px;
@@ -96,17 +95,10 @@ input {
   width: 1689.21px;
   height: 982px;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 50% 42% at 92% 38%, rgba(246, 170, 184, 0.78) 0%, rgba(246, 170, 184, 0) 68%),
-    radial-gradient(ellipse 38% 34% at 66% 43%, rgba(151, 62, 160, 0.68) 0%, rgba(151, 62, 160, 0) 72%),
-    linear-gradient(180deg, rgba(42, 6, 90, 0) 52%, rgba(42, 6, 90, 0.88) 78%, #2a065a 100%),
-    linear-gradient(105deg, #310c63 0%, #2a065a 100%);
+  background: url("/design-references/waves-dark.png") left top / 1689.21px 982px no-repeat;
 }
 .login-wave svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  display: none;
 }
 
 /* ----- Onboarding column (frame-relative 176,154,435,592 at >=1360px) ----- */
@@ -203,17 +195,17 @@ input {
   color: #f7f5ff;
 }
 
-/* ----- Sign-in card (452x745, #F9F9F7, radius 16, 1px inside outline) ----- */
+/* ----- Sign-in card (452x614.49, #F9F9F7, radius 16, 1px inside outline) ----- */
 .login-card {
   position: relative;
   z-index: 1;
   width: 452px;
-  min-height: 745px;
+  min-height: 614.49px;
   box-sizing: border-box;
   background: #f9f9f7;
   border: 1px solid #6200ee; /* recovery entry sign-in reference: #6200EE */
   border-radius: 16px;
-  padding: 50px 59px; /* tall card: 50px top/bottom, 59px horizontal */
+  padding: 48px 59px; /* spec: 48px top/bottom, 59px horizontal */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -284,8 +276,8 @@ input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 20px; /* 20px gap from icon to label */
-  padding: 0 16px;
+  gap: 8px; /* spec: 8px gap from icon to label */
+  padding: 4px 8px;
   cursor: pointer;
   font-family: "Poppins", Arial, sans-serif;
 }
@@ -406,10 +398,10 @@ input {
   line-height: 24px;
   font-weight: 400;
   cursor: pointer;
-  padding: 0;
+  padding: 4px 8px;
 }
 .login-submit-label { display: block; }
-.login-card.compact .login-submit-label { transform: translateY(2px); }
+.login-card.compact .login-submit-label { transform: translateY(0); }
 .login-submit.ready { background: #6200ee; border-color: #6200ee; }
 /* Complete hover: #F6F8F9 fill, 1px inside #6200EE border, #6200EE label, no size change. */
 .login-submit.ready:hover {
@@ -683,8 +675,7 @@ input {
   min-height: 0;
   padding: 0;
   border-color: #6200ee;
-  border-bottom-color: rgba(98, 0, 238, 0.5);
-  border-radius: 15px; /* Frame 4262: side border runs y=15..600 */
+  border-radius: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -733,9 +724,6 @@ input {
     position: absolute;
     left: 58px;
     top: 224px;
-    /* Figma bottom stroke is a 1px half-alpha edge (two antialiased rows). */
-    border-bottom-color: rgba(176, 186, 191, 0.5);
-    box-shadow: 0 1px 0 rgba(176, 186, 191, 0.5);
   }
 
   .login-card.compact .login-divider {
@@ -754,9 +742,7 @@ input {
   }
 
   .login-card.compact .login-field {
-    height: 33px; /* pure-white interior runs y=341..371 */
-    border-color: rgba(176, 186, 191, 0.5) #b0babf rgba(176, 186, 191, 0.5) #b0babf;
-    box-shadow: 0 -1px 0 rgba(176, 186, 191, 0.5), 0 1px 0 rgba(176, 186, 191, 0.5);
+    height: 34px; /* spec: 334 x 34 */
   }
 
   .login-card.compact .login-field:focus {
@@ -780,12 +766,8 @@ input {
     position: absolute;
     left: 0;
     top: 116px;
-    height: 31px; /* Frame 4262 CTA fill is 31px tall */
-    line-height: 21px;
-    padding-bottom: 2px;
+    height: 32px; /* spec: 334 x 32 */
     margin: 0;
-    /* Figma CTA has half-alpha edge rows just outside the solid fill. */
-    box-shadow: 0 -1px 0 rgba(176, 186, 191, 0.5), 0 1px 0 rgba(176, 186, 191, 0.5);
   }
 
   .login-card.compact .login-message {
@@ -809,27 +791,7 @@ input {
   }
 
   .login-card.compact .login-signup {
-    transform: translate(4px, -0.25px);
-  }
-
-  .login-card.compact .login-footer {
-    position: relative;
-  }
-
-  .login-card.compact .login-footer-art {
-    display: block;
-    position: absolute;
-    left: 31px;
-    top: 31.49px;
-    width: 280px;
-    height: 24px;
-    pointer-events: none;
-  }
-
-  .login-card.compact .login-footer p,
-  .login-card.compact .login-signup a {
-    color: transparent;
-    text-decoration-color: transparent;
+    transform: translate(0, 0);
   }
 }
 
@@ -850,25 +812,26 @@ input {
 @media (min-width: 1360px) {
   .login-page {
     min-height: 982px;
-    /* Exact 1512x982 Figma export: pixel-locked wave + onboarding column.
-       The live card below is opaque and covers the baked card in this asset. */
-    background: #2d0a52 url("/design-references/Reset%20Password%20Flow/Resetting%20Password%20-%20Login.png") left top / 1512px 982px no-repeat;
+    background: #2d0a52;
   }
 
-  .login-wave { display: none; }
+  /* Spec: 4096x2384 source image, layer left -176, top 0, 1689.21x982 (FILL). */
+  .login-wave {
+    left: -176px;
+    top: 0;
+    width: 1689.21px;
+    height: 982px;
+    background-size: 1689.21px 982px;
+  }
 
-  /* The paragraph/logo are present in the background asset at the exact
-     measured position. Keep the DOM copy only for assistive technology. */
   .login-marketing {
     position: absolute;
     left: 176px;
     top: 154px;
-    width: 1px;
-    height: 1px;
-    max-width: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    width: 435px;
+    height: 592px;
+    max-width: none;
+    margin: 0;
   }
 
   .login-card {
