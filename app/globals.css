@@ -216,6 +216,7 @@ input {
 }
 
 .login-brand {
+  position: relative;
   display: inline-flex;
   align-items: flex-start;
   justify-content: flex-start;
@@ -227,9 +228,21 @@ input {
   color: #111012;
   text-decoration: none;
 }
-.login-brand-lockup {
-  width: 216px;
-  height: 45px;
+.login-brand-icon-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 41px;
+  height: 41px;
+  display: block;
+  image-rendering: auto;
+}
+.login-brand-wordmark-img {
+  position: absolute;
+  left: 54px;
+  top: 4px;
+  width: 162px;
+  height: 41px;
   display: block;
   image-rendering: auto;
 }
@@ -266,7 +279,7 @@ input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px; /* spec: 8px gap from icon to label */
+  gap: 20px; /* Frame 4262: icon-to-label gap measured ~20px */
   padding: 4px 8px;
   cursor: pointer;
   font-family: "Poppins", Arial, sans-serif;
@@ -773,7 +786,7 @@ input {
   .login-card.compact .login-footer {
     position: absolute;
     left: 58px;
-    top: 511.49px;
+    top: 511px; /* integer pixel keeps link text crisp */
     width: 334px;
     margin: 0;
     padding: 0;
@@ -781,7 +794,7 @@ input {
   }
 
   .login-card.compact .login-signup {
-    transform: translate(0, 0);
+    transform: translate(4px, -1px); /* Frame 4262: signup line sits 4px right, 1px up */
   }
 }
 

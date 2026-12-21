@@ -149,10 +149,18 @@ export default function LoginPage() {
       <section className="login-card compact" aria-label="Sign in to HIFI Pay">
         <div className="login-brand" aria-label="HIFI Pay">
           <img
-            className="login-brand-lockup"
-            src="/design-references/logo-watermark.png"
-            width={216}
-            height={45}
+            className="login-brand-icon-img"
+            src="/design-references/logo-icon.png"
+            width={41}
+            height={41}
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            className="login-brand-wordmark-img"
+            src="/design-references/logo-wordmark.png"
+            width={162}
+            height={41}
             alt="HIFI pay"
           />
         </div>
