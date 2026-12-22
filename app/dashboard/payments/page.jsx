@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { endSession, hasSession } from "../../lib/demoAuth";
+import { HifiWatermark } from "../../components/HifiLogo";
 
 const NAV = [
   { label: "Dashboard", href: "/dashboard", icon: "home" },
@@ -281,6 +282,7 @@ function PaymentsPageContent() {
   return (
     <main className={`payments-shell ${shell === "gradient" ? "shell-gradient" : "shell-split"}`}>
       <aside className="payments-sidebar">
+        <HifiWatermark />
         <nav className="payments-nav" aria-label="Primary">
           {NAV.map((item) => {
             const active = item.label === "Payments";

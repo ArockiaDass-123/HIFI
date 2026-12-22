@@ -100,6 +100,16 @@ input {
   height: calc(41px * var(--logo-scale));
 }
 
+/* Dashboard side nav: exact Figma "Watermark" component (126x32). */
+.dashboard-watermark {
+  position: absolute;
+  left: 32px;
+  top: 44px;
+  display: block;
+  width: 126px;
+  height: 32px;
+}
+
 /* ==========================================================================
    2. Login page
    Baseline: "2FA SIGN UP FINAL FLOW-Complete" — Sign-in, empty (1467:28003).
@@ -1374,6 +1384,15 @@ input {
     align-items: center;
   }
 
+  .dashboard-watermark {
+    left: 20px;
+    top: 20px;
+    width: 32px;
+    height: 32px;
+    object-fit: none;
+    object-position: left center;
+  }
+
   .nav-item {
     justify-content: center;
     padding: 0;
@@ -1426,6 +1445,15 @@ input {
 
   .sidebar {
     padding: 14px 5px;
+  }
+
+  .dashboard-watermark {
+    left: 13px;
+    top: 14px;
+    width: 32px;
+    height: 32px;
+    object-fit: none;
+    object-position: left center;
   }
 
   .nav-item {
@@ -2252,6 +2280,15 @@ input {
     align-items: center;
   }
 
+  .payments-sidebar .dashboard-watermark {
+    left: 20px;
+    top: 21px;
+    width: 32px;
+    height: 32px;
+    object-fit: none;
+    object-position: left center;
+  }
+
   .payments-nav-item span {
     display: none;
   }
@@ -2887,6 +2924,7 @@ input {
 @media (max-width: 1100px) {
   .merchant-shell { grid-template-columns: 72px minmax(0, 1fr); }
   .merchant-sidebar { width: 72px; padding: 20px 12px; align-items: center; }
+  .merchant-sidebar .dashboard-watermark { left: 20px; top: 21px; width: 32px; height: 32px; object-fit: none; object-position: left center; }
   .merchant-nav-item span { display: none; }
   .merchant-nav-item { width: 44px; justify-content: center; padding: 0; }
   .merchant-header h1 { margin-left: 16px; font-size: 28px; }

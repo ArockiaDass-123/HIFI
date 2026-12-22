@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { endSession } from "../lib/demoAuth";
 import { MERCHANT, NAV_ITEMS } from "../lib/demoData";
 import { Icon } from "./Icons";
+import { HifiWatermark } from "./HifiLogo";
 
 /*
   Shared merchant workspace shell.
@@ -35,6 +36,7 @@ export function MerchantSidebar() {
 
   return (
     <aside className="merchant-sidebar">
+      <HifiWatermark />
       <nav className="merchant-nav" aria-label="Merchant navigation">
         {NAV_ITEMS.map((item) => {
           const active = isActive(item.href);

@@ -21,3 +21,16 @@ export function HifiLogo({ className = "hifi-logo", alt = "HIFI Pay" }) {
     </span>
   );
 }
+
+/* Exact Figma "Watermark" component (126x32) used in the dashboard side nav. */
+export function HifiWatermark({ className = "dashboard-watermark", alt = "HIFI Pay" }) {
+  return (
+    <img
+      className={className}
+      src="/design-references/dashboard-watermark.png"
+      width={126}
+      height={32}
+      alt={alt}
+    />
+  );
+}
