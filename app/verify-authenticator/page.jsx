@@ -6,7 +6,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { startSession } from "../lib/demoAuth";
 import { DEMO_USER } from "../lib/demoData";
-import { HifiBrand } from "../components/AuthPieces";
 
 /*
   Authenticator (MFA) step.
@@ -56,31 +55,34 @@ function VerifyAuthenticatorContent() {
   }
 
   return (
-    <main className="auth-page">
-      <div className="auth-wave" aria-hidden="true">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="aw" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#ed3f91" />
-              <stop offset="48%" stopColor="#a52bba" />
-              <stop offset="100%" stopColor="#fa8a9e" />
-            </linearGradient>
-          </defs>
-          {Array.from({ length: 18 }).map((_, index) => (
-            <path
-              key={index}
-              d={`M -120 ${420 + index * 16} C 240 ${220 + index * 7}, 420 ${700 + index * 10}, 760 ${380 + index * 12} S 1180 ${220 + index * 18}, 1450 ${420 + index * 14} S 1660 ${620 + index * 8}, 1800 ${340 + index * 16}`}
-              fill="none"
-              stroke="url(#aw)"
-              strokeWidth="1.4"
-              opacity={0.18 + index * 0.015}
-            />
-          ))}
-        </svg>
+    <main className="auth-page verify-page">
+      <div className="auth-wave verify-wave" aria-hidden="true">
+        <img
+          className="verify-wave-img"
+          src="/design-references/waves-exact.png"
+          alt=""
+        />
       </div>
 
       <section className="auth-card" aria-label="Verify authenticator code">
-        <HifiBrand />
+        <div className="verify-brand" aria-label="HIFI Pay">
+          <img
+            className="verify-brand-icon"
+            src="/design-references/logo-icon.png"
+            width={41}
+            height={41}
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            className="verify-brand-wordmark"
+            src="/design-references/logo-wordmark.png"
+            width={162}
+            height={41}
+            alt=""
+            aria-hidden="true"
+          />
+        </div>
 
         <div className="auth-card-copy">
           <p className="auth-card-eyebrow">Two-factor authentication</p>

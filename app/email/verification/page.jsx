@@ -7,7 +7,7 @@ export default function VerificationEmailPreview() {
     <main style={{ minHeight: "100vh", background: "#f3f4f6", padding: "40px 20px", fontFamily: "Arial, sans-serif" }}>
       <div style={{ maxWidth: 640, margin: "0 auto", background: "#ffffff", border: "1px solid #e5e9eb", borderRadius: 8, overflow: "hidden" }}>
         <div style={{ padding: "32px 40px 24px", borderBottom: "1px solid #e5e9eb" }}>
-          <div style={{ fontSize: 28, fontWeight: 700, color: "#111012", letterSpacing: "-0.5px" }}>HIFI <span style={{ fontWeight: 400 }}>Pay</span></div>
+          <img src="/design-references/logo-watermark.png" width={173} height={36} alt="HIFI Pay" style={{ display: "block" }} />
         </div>
         <div style={{ padding: "32px 40px" }}>
           <p style={{ margin: "0 0 16px", fontSize: 14, lineHeight: "22px", color: "#252c32" }}>Hi,</p>

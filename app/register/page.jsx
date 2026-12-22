@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { DEMO_USER } from "../lib/demoData";
+import { HifiLogo } from "../components/HifiLogo";
 
 /*
   Register/request-access page. Uses same visual design as sign-in page.
@@ -70,14 +71,26 @@ export default function RegisterPage() {
       <section className="login-marketing" aria-label="HIFI Pay onboarding">
         <p className="login-eyebrow">Get started with</p>
         <h1 className="login-hero" aria-label="HIFI Pay">
-          <span className="login-hero-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" role="img" focusable="false">
-              <circle cx="9" cy="12" r="7" /><circle cx="15" cy="12" r="7" />
-            </svg>
-          </span>
-          <span className="login-hero-wordmark"><span className="login-hero-hifi">HIFI</span><span className="login-hero-pay"> Pay</span></span>
+          <img
+            className="login-hero-lockup"
+            src="/design-references/pay-white.png"
+            width={303.95}
+            height={77}
+            alt=""
+            aria-hidden="true"
+          />
         </h1>
-        <p className="login-lead">We are onboarding select merchants for H2 2023. Please fill out our onboarding form to request access and we will be in touch within 24 hours.</p>
+        <p className="login-lead">
+          <span className="sr-only">We are onboarding select merchants for H2 2023. Please fill out our onboarding form to request access and we will be in touch within 24 hours.</span>
+          <img
+            className="login-lead-art"
+            src="/design-references/para-white.png"
+            width={352}
+            height={85}
+            alt=""
+            aria-hidden="true"
+          />
+        </p>
         <div className="login-benefits" aria-label="Benefits">
           {BENEFITS.map((item) => (
             <div className="login-benefit" key={item.title}>
@@ -90,12 +103,7 @@ export default function RegisterPage() {
 
       <section className="login-card" aria-label="Merchant registration">
         <div className="login-brand" aria-label="HIFI Pay">
-          <span className="login-brand-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" role="img" focusable="false">
-              <circle cx="9" cy="12" r="7" /><circle cx="15" cy="12" r="7" />
-            </svg>
-          </span>
-          <span className="login-brand-name"><b>HIFI</b> Pay</span>
+          <HifiLogo />
         </div>
 
         {step === "form" && (

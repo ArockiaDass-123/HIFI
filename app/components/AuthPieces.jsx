@@ -5,17 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { startSession, verifyAccount } from "../lib/demoAuth";
 import { DEMO_USER } from "../lib/demoData";
+import { HifiLogo } from "./HifiLogo";
 
 export function HifiBrand() {
-  return (
-    <div className="hifi-brand" aria-label="HIFI Pay">
-      <span className="hifi-brand-rings" aria-hidden="true">
-        <span />
-        <span />
-      </span>
-      <span className="hifi-brand-wordmark"><strong>HIFI</strong> Pay</span>
-    </div>
-  );
+  return <HifiLogo className="hifi-logo hifi-brand" />;
 }
 
 export function SignInCard() {

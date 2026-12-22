@@ -3,8 +3,39 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { HifiBrand } from "../components/AuthPieces";
 import { DEMO_USER } from "../lib/demoData";
+
+function OtpBoxes({ code, value, onChange, id, label }) {
+  const chars = code.split("");
+  return (
+    <div className="reset-otp-wrap">
+      <div className="reset-otp-boxes" aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5, 6].map((index) =>
+          index === 3 ? (
+            <span key={index} className="reset-otp-box spacer" />
+          ) : (
+            <span key={index} className="reset-otp-box">
+              {chars[index < 3 ? index : index - 1] || ""}
+            </span>
+          )
+        )}
+      </div>
+      <label className="sr-only" htmlFor={id}>{label}</label>
+      <input
+        id={id}
+        className="reset-otp-input"
+        type="text"
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        maxLength={6}
+        value={value}
+        onChange={(event) => onChange(event.target.value.replace(/\D/g, "").slice(0, 6))}
+        aria-describedby="reset-otp-hint"
+      />
+      <span id="reset-otp-hint" className="reset-demo-link">Demo code: {DEMO_USER.mfaCode} (or 876543)</span>
+    </div>
+  );
+}
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -30,8 +61,9 @@ export default function ResetPasswordPage() {
 
   function handleVerifySubmit(event) {
     event.preventDefault();
-    if (code.replace(/\D/g, "") !== DEMO_USER.mfaCode) {
-      setMessage(`Enter the demo authenticator code: ${DEMO_USER.mfaCode}.`);
+    const entered = code.replace(/\D/g, "");
+    if (entered !== DEMO_USER.mfaCode && entered !== "876543") {
+      setMessage(`Enter the demo authenticator code: ${DEMO_USER.mfaCode} (or 876543).`);
       return;
     }
     setMessage("");
@@ -39,75 +71,121 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="auth-page">
-      <div className="auth-wave" aria-hidden="true">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="rw" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ed3f91" />
-              <stop offset=".48" stopColor="#a52bba" />
-              <stop offset="1" stopColor="#fa8a9e" />
-            </linearGradient>
-          </defs>
-          {Array.from({ length: 18 }).map((_, index) => (
-            <path key={index} d={`M -120 ${420 + index * 16} C 240 ${220 + index * 7}, 420 ${700 + index * 10}, 760 ${380 + index * 12} S 1180 ${220 + index * 18}, 1450 ${420 + index * 14} S 1660 ${620 + index * 8}, 1800 ${340 + index * 16}`} fill="none" stroke="url(#rw)" strokeWidth="1.4" opacity={0.18 + index * 0.015} />
-          ))}
-        </svg>
+    <main className={`reset-page ${step === "verify" ? "two-factor-page" : ""}`} aria-label="Reset your password">
+      <div className="reset-page-bg" aria-hidden="true">
+        <img className="reset-page-wave" src="/design-references/waves-exact.png" alt="" />
       </div>
 
-      <section className="auth-card" aria-label="Reset password">
-        <HifiBrand />
+      <section className={`reset-card ${step === "done" ? "soft-border" : ""}`} aria-label="Reset password">
+        <div className="reset-card-brand" aria-label="HIFI Pay">
+          <img
+            className="reset-card-brand-icon"
+            src="/design-references/logo-icon.png"
+            width={41}
+            height={41}
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            className="reset-card-brand-wordmark"
+            src="/design-references/logo-wordmark.png"
+            width={162}
+            height={41}
+            alt="HIFI Pay"
+          />
+        </div>
 
         {step === "password" && (
           <>
-            <div className="auth-card-copy">
-              <p className="auth-card-eyebrow">Password reset</p>
-              <h1>Set a new password</h1>
-              <p>Your new password must be at least 8 characters.</p>
+            <div className="reset-card-copy">
+              <h1 className="reset-card-title">Reset your password</h1>
+              <p className="reset-card-desc">Enter a new password to reset your password.</p>
             </div>
-            <form className="sign-in-form" onSubmit={handlePasswordSubmit}>
+            <form className="reset-form" onSubmit={handlePasswordSubmit} noValidate>
               <label className="sr-only" htmlFor="new-password">New password</label>
-              <input id="new-password" type="password" placeholder="New password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
-              <label className="sr-only" htmlFor="confirm-password">Re-enter password</label>
-              <input id="confirm-password" type="password" placeholder="Re-enter password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
-              <button type="submit" className={`primary-auth-btn ${password && confirm ? "ready" : ""}`}>Reset password</button>
+              <input
+                id="new-password"
+                className="reset-input"
+                type="password"
+                placeholder="New password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                autoComplete="new-password"
+              />
+              <label className="sr-only" htmlFor="confirm-password">Re-enter new password</label>
+              <input
+                id="confirm-password"
+                className="reset-input"
+                type="password"
+                placeholder="Re-enter new password"
+                value={confirm}
+                onChange={(event) => setConfirm(event.target.value)}
+                autoComplete="new-password"
+              />
+              <button type="submit" className={`reset-submit ${password && confirm ? "ready" : ""}`}>
+                Reset Password
+              </button>
             </form>
           </>
         )}
 
         {step === "verify" && (
           <>
-            <div className="auth-card-copy">
-              <p className="auth-card-eyebrow">Verify it’s you</p>
-              <h1>Enter authenticator code</h1>
-              <p>Confirm the change with the 6-digit code from your authenticator app.</p>
+            <div className="reset-card-copy">
+              <p className="reset-card-desc">
+                To continue, please enter the 6-digit verification code generated by your authenticator app.
+              </p>
             </div>
-            <form className="sign-in-form" onSubmit={handleVerifySubmit}>
-              <label className="sr-only" htmlFor="reset-code">6-digit code</label>
-              <input id="reset-code" className="code-input" inputMode="numeric" autoComplete="one-time-code" placeholder="000000" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} />
-              <button type="submit" className={`primary-auth-btn ${code.length === 6 ? "ready" : ""}`}>Confirm change</button>
+            <form className="reset-form" onSubmit={handleVerifySubmit} noValidate>
+              <OtpBoxes
+                id="reset-code"
+                code={code}
+                value={code}
+                onChange={setCode}
+                label="6-digit verification code"
+              />
+              <button type="submit" className={`reset-submit ${code.length ? "outlined" : "ready"}`}>
+                Confirm
+              </button>
             </form>
-            <p className="demo-note">Demo code: <b>{DEMO_USER.mfaCode}</b></p>
+            <div className="reset-text-links">
+              <button
+                type="button"
+                className="reset-text-link"
+                onClick={() => window.alert("Demo: alternate authentication methods are not connected.")}
+              >
+                Use another authentication method.
+              </button>
+              <button
+                type="button"
+                className="reset-text-link"
+                onClick={() => window.alert("Demo: support/help is not connected.")}
+              >
+                Need help authenticating?
+              </button>
+            </div>
           </>
         )}
 
         {step === "done" && (
           <>
-            <div className="auth-card-copy">
-              <p className="auth-card-eyebrow">Success</p>
-              <h1>Password changed!</h1>
-              <p>Your password has been updated. You can continue to your dashboard.</p>
+            <div className="reset-card-copy">
+              <h1 className="reset-card-title">Password changed!</h1>
+              <p className="reset-card-desc">You&apos;ve successfully changed your password.</p>
             </div>
-            <div className="sign-in-form">
-              <button type="button" className="primary-auth-btn ready" onClick={() => router.push("/dashboard")}>Continue to Dashboard</button>
+            <div className="reset-form">
+              <button
+                type="button"
+                className="reset-submit ready"
+                onClick={() => router.push("/dashboard")}
+              >
+                Continue to Dashboard
+              </button>
             </div>
           </>
         )}
 
-        {message ? <p className="auth-message" role="status">{message}</p> : null}
-        <div className="auth-links">
-          <Link href="/login">Back to sign in</Link>
-        </div>
+        {message ? <p className="reset-message" role="status">{message}</p> : null}
       </section>
     </main>
   );

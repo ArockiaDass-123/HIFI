@@ -281,12 +281,6 @@ function PaymentsPageContent() {
   return (
     <main className={`payments-shell ${shell === "gradient" ? "shell-gradient" : "shell-split"}`}>
       <aside className="payments-sidebar">
-        <div className="payments-brand" aria-label="HIFI Pay">
-          <span className="payments-brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="9" cy="12" r="7" stroke="currentColor" strokeWidth="2"/><circle cx="15" cy="12" r="7" stroke="currentColor" strokeWidth="2"/></svg>
-          </span>
-          <span className="payments-brand-name"><b>HIFI</b> Pay</span>
-        </div>
         <nav className="payments-nav" aria-label="Primary">
           {NAV.map((item) => {
             const active = item.label === "Payments";

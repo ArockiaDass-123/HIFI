@@ -35,16 +35,6 @@ export function MerchantSidebar() {
 
   return (
     <aside className="merchant-sidebar">
-      <Link className="merchant-brand" href="/dashboard" aria-label="HIFI Pay home">
-        <span className="merchant-brand-symbol" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
-            <circle cx="9" cy="12" r="7" stroke="currentColor" strokeWidth="2" />
-            <circle cx="15" cy="12" r="7" stroke="currentColor" strokeWidth="2" />
-          </svg>
-        </span>
-        <span><b>HIFI</b> Pay</span>
-      </Link>
-
       <nav className="merchant-nav" aria-label="Merchant navigation">
         {NAV_ITEMS.map((item) => {
           const active = isActive(item.href);
